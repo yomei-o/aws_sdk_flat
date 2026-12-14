@@ -1,0 +1,12 @@
+# upstream checkout and build/harvest outputs (regenerate, see README)
+/src/
+/b_linux/
+/t_linux/
+/harvest/
+*.tgz
+*.log
+*.out
+unresolved_includes.txt
+__pycache__/
+# machine-specific launcher (build host address, key path)
+/tools/run_win.sh

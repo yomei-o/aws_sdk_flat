@@ -1,0 +1,199 @@
+/* aws_sdk_flat: crt/aws-crt-cpp/source/Types.cpp */
+#if defined(_MSC_VER) && !defined(__clang__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#elif defined(__MINGW32__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#elif defined(__linux__)
+#ifndef AWS_ENABLE_EPOLL
+#define AWS_ENABLE_EPOLL 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_LINUX
+#define PLATFORM_LINUX 1
+#endif
+#ifndef AWS_SDK_USE_CRT_HTTP
+#define AWS_SDK_USE_CRT_HTTP 1
+#endif
+#ifndef HAVE_H2_CLIENT
+#define HAVE_H2_CLIENT 1
+#endif
+#endif
+#line 1 "aws_crt_cpp_Types.cpp"
+/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+#include "aws_crt_Types.h"
+
+#include "aws_common_encoding.h"
+
+namespace Aws
+{
+    namespace Crt
+    {
+        ByteBuf ByteBufFromCString(const char *str) noexcept
+        {
+            return aws_byte_buf_from_c_str(str);
+        }
+
+        ByteBuf ByteBufFromEmptyArray(const uint8_t *array, size_t len) noexcept
+        {
+            return aws_byte_buf_from_empty_array(array, len);
+        }
+
+        ByteBuf ByteBufFromArray(const uint8_t *array, size_t capacity) noexcept
+        {
+            return aws_byte_buf_from_array(array, capacity);
+        }
+
+        ByteBuf ByteBufNewCopy(Allocator *alloc, const uint8_t *array, size_t len)
+        {
+            ByteBuf retVal;
+            ByteBuf src = aws_byte_buf_from_array(array, len);
+            aws_byte_buf_init_copy(&retVal, alloc, &src);
+            return retVal;
+        }
+
+        ByteBuf ByteBufInit(Allocator *alloc, size_t len)
+        {
+            ByteBuf buff;
+            aws_byte_buf_init(&buff, alloc, len);
+            return buff;
+        }
+
+        bool ByteBufInitFromFile(ByteBuf &buf, Allocator *alloc, const char *filename)
+        {
+            return aws_byte_buf_init_from_file(&buf, alloc, filename) == AWS_OP_SUCCESS;
+        }
+
+        void ByteBufDelete(ByteBuf &buf)
+        {
+            aws_byte_buf_clean_up(&buf);
+        }
+
+        ByteCursor ByteCursorFromCString(const char *str) noexcept
+        {
+            return aws_byte_cursor_from_c_str(str);
+        }
+
+        ByteCursor ByteCursorFromString(const Crt::String &str) noexcept
+        {
+            return aws_byte_cursor_from_array((const void *)str.data(), str.length());
+        }
+
+        ByteCursor ByteCursorFromStringView(const Crt::StringView &str) noexcept
+        {
+            return aws_byte_cursor_from_array((const void *)str.data(), str.length());
+        }
+
+        ByteCursor ByteCursorFromByteBuf(const ByteBuf &buf) noexcept
+        {
+            return aws_byte_cursor_from_buf(&buf);
+        }
+
+        ByteCursor ByteCursorFromArray(const uint8_t *array, size_t len) noexcept
+        {
+            return aws_byte_cursor_from_array(array, len);
+        }
+
+        Vector<uint8_t> Base64Decode(const String &decode) noexcept
+        {
+            ByteCursor toDecode = ByteCursorFromString(decode);
+            return Base64Decode(toDecode);
+        }
+
+        Vector<uint8_t> Base64Decode(ByteCursor decode) noexcept
+        {
+            size_t allocationSize = 0;
+
+            if (AWS_OP_SUCCESS != aws_base64_compute_decoded_len(&decode, &allocationSize))
+            {
+                return {};
+            }
+
+            Vector<uint8_t> output(allocationSize, 0x00);
+            ByteBuf tempBuf = aws_byte_buf_from_empty_array(output.data(), output.size());
+
+            if (AWS_OP_SUCCESS != aws_base64_decode(&decode, &tempBuf))
+            {
+                return {};
+            }
+
+            return output;
+        }
+
+        size_t Base64DecodedLength(ByteCursor decode) noexcept
+        {
+            size_t allocationSize = 0;
+            (void)aws_base64_compute_decoded_len(&decode, &allocationSize);
+            return allocationSize;
+        }
+
+        String Base64Encode(const Vector<uint8_t> &encode) noexcept
+        {
+            auto toEncode = aws_byte_cursor_from_array((const void *)encode.data(), encode.size());
+            return Base64Encode(toEncode);
+        }
+
+        String Base64Encode(ByteCursor encode) noexcept
+        {
+            size_t allocationSize = 0;
+            if (AWS_OP_SUCCESS != aws_base64_compute_encoded_len(encode.len, &allocationSize))
+            {
+                return {};
+            }
+
+            String outputStr(allocationSize, 0x00);
+            auto tempBuf = aws_byte_buf_from_empty_array(outputStr.data(), outputStr.size());
+
+            if (AWS_OP_SUCCESS != aws_base64_encode(&encode, &tempBuf))
+            {
+                return {};
+            }
+
+            AWS_ASSERT(outputStr.length() == tempBuf.len);
+
+            return outputStr;
+        }
+
+        size_t Base64EncodedLength(ByteCursor encode) noexcept
+        {
+            size_t allocationSize = 0;
+            (void)aws_base64_compute_encoded_len(encode.len, &allocationSize);
+            return allocationSize;
+        }
+    } // namespace Crt
+} // namespace Aws

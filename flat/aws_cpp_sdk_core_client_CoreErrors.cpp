@@ -1,0 +1,304 @@
+/* aws_sdk_flat: src/aws-cpp-sdk-core/source/client/CoreErrors.cpp */
+#if defined(_MSC_VER) && !defined(__clang__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef AWS_SDK_VERSION_MAJOR
+#define AWS_SDK_VERSION_MAJOR 1
+#endif
+#ifndef AWS_SDK_VERSION_MINOR
+#define AWS_SDK_VERSION_MINOR 11
+#endif
+#ifndef AWS_SDK_VERSION_PATCH
+#define AWS_SDK_VERSION_PATCH 949
+#endif
+#ifndef ENABLE_CURL_LOGGING
+#define ENABLE_CURL_LOGGING 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#ifndef USE_WINDOWS_DLL_SEMANTICS
+#define USE_WINDOWS_DLL_SEMANTICS 1
+#endif
+#elif defined(__MINGW32__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef AWS_SDK_VERSION_MAJOR
+#define AWS_SDK_VERSION_MAJOR 1
+#endif
+#ifndef AWS_SDK_VERSION_MINOR
+#define AWS_SDK_VERSION_MINOR 11
+#endif
+#ifndef AWS_SDK_VERSION_PATCH
+#define AWS_SDK_VERSION_PATCH 949
+#endif
+#ifndef ENABLE_CURL_LOGGING
+#define ENABLE_CURL_LOGGING 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef HAS_UMASK
+#define HAS_UMASK 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#ifndef USE_WINDOWS_DLL_SEMANTICS
+#define USE_WINDOWS_DLL_SEMANTICS 1
+#endif
+#elif defined(__linux__)
+#ifndef AWS_ENABLE_EPOLL
+#define AWS_ENABLE_EPOLL 1
+#endif
+#ifndef AWS_HAS_ALIGNED_ALLOC
+#define AWS_HAS_ALIGNED_ALLOC 1
+#endif
+#ifndef AWS_SDK_VERSION_MAJOR
+#define AWS_SDK_VERSION_MAJOR 1
+#endif
+#ifndef AWS_SDK_VERSION_MINOR
+#define AWS_SDK_VERSION_MINOR 11
+#endif
+#ifndef AWS_SDK_VERSION_PATCH
+#define AWS_SDK_VERSION_PATCH 949
+#endif
+#ifndef ENABLE_CURL_LOGGING
+#define ENABLE_CURL_LOGGING 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef HAS_PATHCONF
+#define HAS_PATHCONF 1
+#endif
+#ifndef HAS_UMASK
+#define HAS_UMASK 1
+#endif
+#ifndef PLATFORM_LINUX
+#define PLATFORM_LINUX 1
+#endif
+#ifndef AWS_SDK_USE_CRT_HTTP
+#define AWS_SDK_USE_CRT_HTTP 1
+#endif
+#ifndef HAVE_H2_CLIENT
+#define HAVE_H2_CLIENT 1
+#endif
+#endif
+#line 1 "aws_cpp_sdk_core_client_CoreErrors.cpp"
+/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+
+#include "aws_core_client_AWSError.h"
+#include "aws_core_client_CoreErrors.h"
+#include "aws_core_internal_RetryErrorClassification.h"
+#include "aws_core_utils_memory_stl_AWSMap.h"
+#include "aws_core_utils_HashingUtils.h"
+
+using namespace Aws::Client;
+using namespace Aws::Utils;
+using namespace Aws::Http;
+
+#ifdef _MSC_VER
+#pragma warning(push)
+// VS2015 compiler's bug, warning s_CoreErrorsMapper: symbol will be dynamically initialized (implementation limitation)
+#pragma warning(disable : 4592)
+#endif
+
+using ErrorsMapperContainer = Aws::Map<Aws::String, AWSError<CoreErrors> >;
+static ErrorsMapperContainer* s_CoreErrorsMapper(nullptr);
+
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
+
+void CoreErrorsMapper::InitCoreErrorsMapper()
+{
+    if (s_CoreErrorsMapper)
+    {
+      return;
+    }
+    s_CoreErrorsMapper = Aws::New<ErrorsMapperContainer>("InitCoreErrorsMapper");
+
+    const RetryableType throttleType = RetryableType::RETRYABLE_THROTTLING;
+
+    s_CoreErrorsMapper->emplace("IncompleteSignature", AWSError<CoreErrors>(CoreErrors::INCOMPLETE_SIGNATURE, false));
+    s_CoreErrorsMapper->emplace("IncompleteSignatureException", AWSError<CoreErrors>(CoreErrors::INCOMPLETE_SIGNATURE, false));
+    s_CoreErrorsMapper->emplace("InvalidSignatureException", AWSError<CoreErrors>(CoreErrors::INVALID_SIGNATURE, false));
+    s_CoreErrorsMapper->emplace("InvalidSignature", AWSError<CoreErrors>(CoreErrors::INVALID_SIGNATURE, false));
+    s_CoreErrorsMapper->emplace("InternalFailureException", AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, true));
+    s_CoreErrorsMapper->emplace("InternalFailure", AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, true));
+    s_CoreErrorsMapper->emplace("InternalServerError", AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, true));
+    s_CoreErrorsMapper->emplace("InternalError", AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, true));
+    s_CoreErrorsMapper->emplace("InvalidActionException", AWSError<CoreErrors>(CoreErrors::INVALID_ACTION, false));
+    s_CoreErrorsMapper->emplace("InvalidAction", AWSError<CoreErrors>(CoreErrors::INVALID_ACTION, false));
+    s_CoreErrorsMapper->emplace("InvalidClientTokenIdException", AWSError<CoreErrors>(CoreErrors::INVALID_CLIENT_TOKEN_ID, false));
+    s_CoreErrorsMapper->emplace("InvalidClientTokenId", AWSError<CoreErrors>(CoreErrors::INVALID_CLIENT_TOKEN_ID, false));
+    s_CoreErrorsMapper->emplace("InvalidParameterCombinationException", AWSError<CoreErrors>(CoreErrors::INVALID_PARAMETER_COMBINATION, false));
+    s_CoreErrorsMapper->emplace("InvalidParameterCombination", AWSError<CoreErrors>(CoreErrors::INVALID_PARAMETER_COMBINATION, false));
+    s_CoreErrorsMapper->emplace("InvalidParameterValueException", AWSError<CoreErrors>(CoreErrors::INVALID_PARAMETER_VALUE, false));
+    s_CoreErrorsMapper->emplace("InvalidParameterValue", AWSError<CoreErrors>(CoreErrors::INVALID_PARAMETER_VALUE, false));
+    s_CoreErrorsMapper->emplace("InvalidQueryParameterException", AWSError<CoreErrors>(CoreErrors::INVALID_QUERY_PARAMETER, false));
+    s_CoreErrorsMapper->emplace("InvalidQueryParameter", AWSError<CoreErrors>(CoreErrors::INVALID_QUERY_PARAMETER, false));
+    s_CoreErrorsMapper->emplace("MalformedQueryStringException", AWSError<CoreErrors>(CoreErrors::MALFORMED_QUERY_STRING, false));
+    s_CoreErrorsMapper->emplace("MalformedQueryString", AWSError<CoreErrors>(CoreErrors::MALFORMED_QUERY_STRING, false));
+    s_CoreErrorsMapper->emplace("MissingActionException", AWSError<CoreErrors>(CoreErrors::MISSING_ACTION, false));
+    s_CoreErrorsMapper->emplace("MissingAction", AWSError<CoreErrors>(CoreErrors::MISSING_ACTION, false));
+    s_CoreErrorsMapper->emplace("MissingAuthenticationTokenException", AWSError<CoreErrors>(CoreErrors::MISSING_AUTHENTICATION_TOKEN, false));
+    s_CoreErrorsMapper->emplace("MissingAuthenticationToken", AWSError<CoreErrors>(CoreErrors::MISSING_AUTHENTICATION_TOKEN, false));
+    s_CoreErrorsMapper->emplace("MissingParameterException", AWSError<CoreErrors>(CoreErrors::MISSING_PARAMETER, false));
+    s_CoreErrorsMapper->emplace("MissingParameter", AWSError<CoreErrors>(CoreErrors::MISSING_PARAMETER, false));
+    s_CoreErrorsMapper->emplace("OptInRequired", AWSError<CoreErrors>(CoreErrors::OPT_IN_REQUIRED, false));
+    s_CoreErrorsMapper->emplace("RequestExpiredException", AWSError<CoreErrors>(CoreErrors::REQUEST_EXPIRED, true));
+    s_CoreErrorsMapper->emplace("RequestExpired", AWSError<CoreErrors>(CoreErrors::REQUEST_EXPIRED, true));
+    s_CoreErrorsMapper->emplace("ServiceUnavailableException", AWSError<CoreErrors>(CoreErrors::SERVICE_UNAVAILABLE, true));
+    s_CoreErrorsMapper->emplace("ServiceUnavailableError", AWSError<CoreErrors>(CoreErrors::SERVICE_UNAVAILABLE, true));
+    s_CoreErrorsMapper->emplace("ServiceUnavailable", AWSError<CoreErrors>(CoreErrors::SERVICE_UNAVAILABLE, true));
+    s_CoreErrorsMapper->emplace("RequestThrottledException", AWSError<CoreErrors>(CoreErrors::THROTTLING, throttleType));
+    s_CoreErrorsMapper->emplace("RequestThrottled", AWSError<CoreErrors>(CoreErrors::THROTTLING, throttleType));
+    s_CoreErrorsMapper->emplace("ThrottlingException", AWSError<CoreErrors>(CoreErrors::THROTTLING, throttleType));
+    s_CoreErrorsMapper->emplace("ThrottledException", AWSError<CoreErrors>(CoreErrors::THROTTLING, throttleType));
+    s_CoreErrorsMapper->emplace("Throttling", AWSError<CoreErrors>(CoreErrors::THROTTLING, throttleType));
+    s_CoreErrorsMapper->emplace("ValidationErrorException", AWSError<CoreErrors>(CoreErrors::VALIDATION, false));
+    s_CoreErrorsMapper->emplace("ValidationException", AWSError<CoreErrors>(CoreErrors::VALIDATION, false));
+    s_CoreErrorsMapper->emplace("ValidationError", AWSError<CoreErrors>(CoreErrors::VALIDATION, false));
+    s_CoreErrorsMapper->emplace("AccessDeniedException", AWSError<CoreErrors>(CoreErrors::ACCESS_DENIED, false));
+    s_CoreErrorsMapper->emplace("AccessDenied", AWSError<CoreErrors>(CoreErrors::ACCESS_DENIED, false));
+    s_CoreErrorsMapper->emplace("ResourceNotFoundException", AWSError<CoreErrors>(CoreErrors::RESOURCE_NOT_FOUND, false));
+    s_CoreErrorsMapper->emplace("ResourceNotFound", AWSError<CoreErrors>(CoreErrors::RESOURCE_NOT_FOUND, false));
+    s_CoreErrorsMapper->emplace("UnrecognizedClientException", AWSError<CoreErrors>(CoreErrors::UNRECOGNIZED_CLIENT, false));
+    s_CoreErrorsMapper->emplace("UnrecognizedClient", AWSError<CoreErrors>(CoreErrors::UNRECOGNIZED_CLIENT, false));
+    s_CoreErrorsMapper->emplace("SlowDownException", AWSError<CoreErrors>(CoreErrors::SLOW_DOWN, throttleType));
+    s_CoreErrorsMapper->emplace("SlowDown", AWSError<CoreErrors>(CoreErrors::SLOW_DOWN, throttleType));
+    s_CoreErrorsMapper->emplace("SignatureDoesNotMatchException", AWSError<CoreErrors>(CoreErrors::SIGNATURE_DOES_NOT_MATCH, false));
+    s_CoreErrorsMapper->emplace("SignatureDoesNotMatch", AWSError<CoreErrors>(CoreErrors::SIGNATURE_DOES_NOT_MATCH, false));
+    s_CoreErrorsMapper->emplace("InvalidAccessKeyIdException", AWSError<CoreErrors>(CoreErrors::INVALID_ACCESS_KEY_ID, false));
+    s_CoreErrorsMapper->emplace("InvalidAccessKeyId", AWSError<CoreErrors>(CoreErrors::INVALID_ACCESS_KEY_ID, false));
+    s_CoreErrorsMapper->emplace("RequestTimeTooSkewedException", AWSError<CoreErrors>(CoreErrors::REQUEST_TIME_TOO_SKEWED, true));
+    s_CoreErrorsMapper->emplace("RequestTimeTooSkewed", AWSError<CoreErrors>(CoreErrors::REQUEST_TIME_TOO_SKEWED, true));
+    s_CoreErrorsMapper->emplace("RequestTimeoutException", AWSError<CoreErrors>(CoreErrors::REQUEST_TIMEOUT, true));
+    s_CoreErrorsMapper->emplace("RequestTimeout", AWSError<CoreErrors>(CoreErrors::REQUEST_TIMEOUT, true));
+    for (const char* name : Aws::Client::Internal::STANDARD_ONLY_THROTTLING_ERROR_NAMES)
+    {
+        s_CoreErrorsMapper->emplace(name, AWSError<CoreErrors>(CoreErrors::THROTTLING, RetryableType::RETRYABLE_THROTTLING));
+    }
+    for (const char* name : Aws::Client::Internal::STANDARD_ONLY_TRANSIENT_ERROR_NAMES)
+    {
+        s_CoreErrorsMapper->emplace(name, AWSError<CoreErrors>(CoreErrors::NETWORK_CONNECTION, true));
+    }
+}
+
+void CoreErrorsMapper::CleanupCoreErrorsMapper()
+{
+    Aws::Delete(s_CoreErrorsMapper);
+    s_CoreErrorsMapper = nullptr;
+}
+
+AWSError<CoreErrors> CoreErrorsMapper::GetErrorForName(const char* errorName)
+{
+    auto iter = s_CoreErrorsMapper->find(errorName);
+    if (iter != s_CoreErrorsMapper->end())
+    {
+      return iter->second;
+    }
+    return AWSError<CoreErrors>(CoreErrors::UNKNOWN, false);
+}
+
+AWS_CORE_API AWSError<CoreErrors> CoreErrorsMapper::GetErrorForHttpResponseCode(HttpResponseCode code)
+{
+    // best effort attempt to map HTTP response codes to CoreErrors
+    bool retryable = IsRetryableHttpResponseCode(code);
+    AWSError<CoreErrors> error;
+    switch (code)
+    {
+        case HttpResponseCode::UNAUTHORIZED:
+        case HttpResponseCode::FORBIDDEN:
+            error =  AWSError<CoreErrors>(CoreErrors::ACCESS_DENIED, retryable);
+            break;
+        case HttpResponseCode::NOT_FOUND:
+            error = AWSError<CoreErrors>(CoreErrors::RESOURCE_NOT_FOUND, retryable);
+            break;
+        case HttpResponseCode::TOO_MANY_REQUESTS:
+            error = AWSError<CoreErrors>(CoreErrors::SLOW_DOWN, RetryableType::RETRYABLE_THROTTLING);
+            break;
+        case HttpResponseCode::INTERNAL_SERVER_ERROR:
+            error = AWSError<CoreErrors>(CoreErrors::INTERNAL_FAILURE, retryable);
+            break;
+        case HttpResponseCode::BANDWIDTH_LIMIT_EXCEEDED:
+            error = AWSError<CoreErrors>(CoreErrors::THROTTLING, retryable);
+            break;
+        case HttpResponseCode::SERVICE_UNAVAILABLE:
+            error = AWSError<CoreErrors>(CoreErrors::SERVICE_UNAVAILABLE, retryable);
+            break;
+        case HttpResponseCode::REQUEST_TIMEOUT:
+        case HttpResponseCode::AUTHENTICATION_TIMEOUT:
+        case HttpResponseCode::LOGIN_TIMEOUT:
+        case HttpResponseCode::GATEWAY_TIMEOUT:
+        case HttpResponseCode::NETWORK_READ_TIMEOUT:
+        case HttpResponseCode::NETWORK_CONNECT_TIMEOUT:
+            error = AWSError<CoreErrors>(CoreErrors::REQUEST_TIMEOUT, retryable);
+            break;
+        default:
+            int codeValue = static_cast<int>(code);
+            error = AWSError<CoreErrors>(CoreErrors::UNKNOWN, codeValue >= 500 && codeValue < 600);
+    }
+    error.SetResponseCode(code);
+    return error;
+}
+
+bool Aws::Client::Internal::IsStandardOnlyRetryableError(const AWSError<CoreErrors>& error)
+{
+    const CoreErrors errorType = error.GetErrorType();
+    const Aws::String& name = error.GetExceptionName();
+    if (errorType == CoreErrors::THROTTLING)
+    {
+        for (const char* standardOnlyName : STANDARD_ONLY_THROTTLING_ERROR_NAMES)
+        {
+            if (name == standardOnlyName)
+            {
+                return true;
+            }
+        }
+    }
+    if (errorType == CoreErrors::NETWORK_CONNECTION)
+    {
+        for (const char* standardOnlyName : STANDARD_ONLY_TRANSIENT_ERROR_NAMES)
+        {
+            if (name == standardOnlyName)
+            {
+                return true;
+            }
+        }
+    }
+    return error.GetResponseCode() == HttpResponseCode::TOO_MANY_REQUESTS && errorType == CoreErrors::UNKNOWN && !name.empty();
+}
+
+void Aws::Client::Internal::ClassifyUnmodeledTooManyRequests(AWSError<CoreErrors>& error)
+{
+    if (error.GetResponseCode() == HttpResponseCode::TOO_MANY_REQUESTS && error.GetErrorType() == CoreErrors::UNKNOWN)
+    {
+        error.SetRetryableType(RetryableType::RETRYABLE_THROTTLING);
+    }
+}
+
+/**
+ * Overload ostream operator<< for CoreErrors enum class for a prettier output such as "103" and not "<67-00 00-00>"
+ */
+Aws::OStream& Aws::Client::operator<< (Aws::OStream& oStream, CoreErrors code)
+{
+    oStream << Aws::Utils::StringUtils::to_string(static_cast<typename std::underlying_type<HttpResponseCode>::type>(code));
+    return oStream;
+}

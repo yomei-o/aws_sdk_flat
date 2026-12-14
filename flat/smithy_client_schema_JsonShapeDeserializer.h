@@ -1,0 +1,40 @@
+#pragma once
+
+#include "aws_core_utils_memory_AWSMemory.h"
+#include "aws_crt_Types.h"
+#include "smithy_Smithy_EXPORTS.h"
+#include "smithy_client_schema_Codec.h"
+#include "smithy_client_schema_SerdeTraits.h"
+#include "smithy_client_schema_ShapeDeserializer.h"
+
+namespace smithy {
+namespace schema {
+
+class SMITHY_API JsonShapeDeserializer final : public ShapeDeserializer {
+ public:
+  explicit JsonShapeDeserializer(Aws::Crt::ByteCursor data, CodecSettings settings = CodecSettings::Json());
+  ~JsonShapeDeserializer();
+
+  void ReadStruct(const Schema& schema, const StructMemberConsumer& consumer) override;
+  void ReadList(const Schema& schema, const ListElementConsumer& consumer) override;
+  void ReadMap(const Schema& schema, const MapEntryConsumer& consumer) override;
+
+  Aws::Crt::Optional<bool> ReadBoolean(const Schema& schema) override;
+  Aws::Crt::Optional<int> ReadInteger(const Schema& schema) override;
+  Aws::Crt::Optional<int64_t> ReadLong(const Schema& schema) override;
+  Aws::Crt::Optional<float> ReadFloat(const Schema& schema) override;
+  Aws::Crt::Optional<double> ReadDouble(const Schema& schema) override;
+  Aws::Crt::Optional<Aws::String> ReadString(const Schema& schema) override;
+  Aws::Crt::Optional<Aws::Utils::DateTime> ReadTimestamp(const Schema& schema) override;
+  Aws::Crt::Optional<Aws::Utils::ByteBuffer> ReadBlob(const Schema& schema) override;
+  std::shared_ptr<const Document> ReadDocument(const Schema& schema) override;
+
+  bool IsNull() override;
+
+ private:
+  class Impl;
+  Aws::UniquePtr<Impl> m_impl;
+};
+
+}  // namespace schema
+}  // namespace smithy

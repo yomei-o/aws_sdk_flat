@@ -1,0 +1,355 @@
+/* aws_sdk_flat: crt/aws-crt-cpp/source/cbor/Cbor.cpp */
+#if defined(_MSC_VER) && !defined(__clang__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#elif defined(__MINGW32__)
+#ifndef AWS_ENABLE_IO_COMPLETION_PORTS
+#define AWS_ENABLE_IO_COMPLETION_PORTS 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENABLE_WINDOWS_CLIENT
+#define ENABLE_WINDOWS_CLIENT 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_WINDOWS
+#define PLATFORM_WINDOWS 1
+#endif
+#elif defined(__linux__)
+#ifndef AWS_ENABLE_EPOLL
+#define AWS_ENABLE_EPOLL 1
+#endif
+#ifndef CJSON_HIDE_SYMBOLS
+#define CJSON_HIDE_SYMBOLS 1
+#endif
+#ifndef ENFORCE_TLS_V1_2
+#define ENFORCE_TLS_V1_2 1
+#endif
+#ifndef PLATFORM_LINUX
+#define PLATFORM_LINUX 1
+#endif
+#ifndef AWS_SDK_USE_CRT_HTTP
+#define AWS_SDK_USE_CRT_HTTP 1
+#endif
+#ifndef HAVE_H2_CLIENT
+#define HAVE_H2_CLIENT 1
+#endif
+#endif
+#line 1 "aws_crt_cpp_cbor_Cbor.cpp"
+/**
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0.
+ */
+#include "aws_crt_Api.h"
+#include "aws_crt_cbor_Cbor.h"
+
+namespace Aws
+{
+    namespace Crt
+    {
+        namespace Cbor
+        {
+            /*****************************************************
+             *
+             * CborEncoder
+             *
+             *****************************************************/
+            CborEncoder::CborEncoder(Crt::Allocator *allocator) noexcept
+            {
+                m_encoder = aws_cbor_encoder_new(allocator);
+            }
+
+            CborEncoder::~CborEncoder() noexcept
+            {
+                aws_cbor_encoder_destroy(m_encoder);
+            }
+
+            ByteCursor CborEncoder::GetEncodedData() noexcept
+            {
+                return aws_cbor_encoder_get_encoded_data(m_encoder);
+            }
+            void CborEncoder::Reset() noexcept
+            {
+                aws_cbor_encoder_reset(m_encoder);
+            }
+
+            void CborEncoder::WriteUInt(uint64_t value) noexcept
+            {
+                aws_cbor_encoder_write_uint(m_encoder, value);
+            }
+            void CborEncoder::WriteNegInt(uint64_t value) noexcept
+            {
+                aws_cbor_encoder_write_negint(m_encoder, value);
+            }
+
+            void CborEncoder::WriteFloat(double value) noexcept
+            {
+                aws_cbor_encoder_write_float(m_encoder, value);
+            }
+
+            void CborEncoder::WriteBytes(ByteCursor value) noexcept
+            {
+                aws_cbor_encoder_write_bytes(m_encoder, value);
+            }
+
+            void CborEncoder::WriteText(ByteCursor value) noexcept
+            {
+                aws_cbor_encoder_write_text(m_encoder, value);
+            }
+
+            void CborEncoder::WriteArrayStart(size_t number_entries) noexcept
+            {
+                aws_cbor_encoder_write_array_start(m_encoder, number_entries);
+            }
+
+            void CborEncoder::WriteMapStart(size_t number_entries) noexcept
+            {
+                aws_cbor_encoder_write_map_start(m_encoder, number_entries);
+            }
+
+            void CborEncoder::WriteTag(uint64_t tag_number) noexcept
+            {
+                aws_cbor_encoder_write_tag(m_encoder, tag_number);
+            }
+
+            void CborEncoder::WriteBigInteger(const BigInteger &value) noexcept
+            {
+                aws_cbor_encoder_write_big_integer(m_encoder, value.GetUnderlyingHandle());
+            }
+
+            void CborEncoder::WriteBigDecimal(const BigDecimal &value) noexcept
+            {
+                aws_cbor_encoder_write_big_decimal(m_encoder, value.GetUnderlyingHandle());
+            }
+
+            void CborEncoder::WriteNull() noexcept
+            {
+                aws_cbor_encoder_write_null(m_encoder);
+            }
+
+            void CborEncoder::WriteUndefined() noexcept
+            {
+                aws_cbor_encoder_write_undefined(m_encoder);
+            }
+
+            void CborEncoder::WriteBool(bool value) noexcept
+            {
+                aws_cbor_encoder_write_bool(m_encoder, value);
+            }
+
+            void CborEncoder::WriteBreak() noexcept
+            {
+                aws_cbor_encoder_write_break(m_encoder);
+            }
+
+            void CborEncoder::WriteIndefBytesStart() noexcept
+            {
+                aws_cbor_encoder_write_indef_bytes_start(m_encoder);
+            }
+
+            void CborEncoder::WriteIndefTextStart() noexcept
+            {
+                aws_cbor_encoder_write_indef_text_start(m_encoder);
+            }
+
+            void CborEncoder::WriteIndefArrayStart() noexcept
+            {
+                aws_cbor_encoder_write_indef_array_start(m_encoder);
+            }
+
+            void CborEncoder::WriteIndefMapStart() noexcept
+            {
+                aws_cbor_encoder_write_indef_map_start(m_encoder);
+            }
+
+            /*****************************************************
+             *
+             * CborDecoder
+             *
+             *****************************************************/
+            CborDecoder::CborDecoder(ByteCursor src, Crt::Allocator *allocator) noexcept
+                : m_lastError(AWS_ERROR_SUCCESS)
+            {
+                m_decoder = aws_cbor_decoder_new(allocator, src);
+            }
+
+            CborDecoder::~CborDecoder() noexcept
+            {
+                aws_cbor_decoder_destroy(m_decoder);
+            }
+
+            size_t CborDecoder::GetRemainingLength() noexcept
+            {
+                return aws_cbor_decoder_get_remaining_length(m_decoder);
+            }
+
+            Optional<CborType> CborDecoder::PeekType() noexcept
+            {
+                enum aws_cbor_type out_type_c = AWS_CBOR_TYPE_UNKNOWN;
+                if (aws_cbor_decoder_peek_type(m_decoder, &out_type_c) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<CborType>();
+                }
+                return Optional<CborType>((CborType)out_type_c);
+            }
+            bool CborDecoder::ConsumeNextWholeDataItem() noexcept
+            {
+                if (aws_cbor_decoder_consume_next_whole_data_item(m_decoder) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return false;
+                }
+                return true;
+            }
+
+            bool CborDecoder::ConsumeNextSingleElement() noexcept
+            {
+                if (aws_cbor_decoder_consume_next_single_element(m_decoder) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return false;
+                }
+                return true;
+            }
+
+            Optional<uint64_t> CborDecoder::PopNextUnsignedIntVal() noexcept
+            {
+                uint64_t out = 0;
+                if (aws_cbor_decoder_pop_next_unsigned_int_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<uint64_t>();
+                }
+                return Optional<uint64_t>(out);
+            }
+
+            Optional<uint64_t> CborDecoder::PopNextNegativeIntVal() noexcept
+            {
+                uint64_t out = 0;
+                if (aws_cbor_decoder_pop_next_negative_int_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<uint64_t>();
+                }
+                return Optional<uint64_t>(out);
+            }
+
+            Optional<double> CborDecoder::PopNextFloatVal() noexcept
+            {
+                double out = 0;
+                if (aws_cbor_decoder_pop_next_float_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<double>();
+                }
+                return Optional<double>(out);
+            }
+
+            Optional<bool> CborDecoder::PopNextBooleanVal() noexcept
+            {
+                bool out = false;
+                if (aws_cbor_decoder_pop_next_boolean_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<bool>();
+                }
+                return Optional<bool>(out);
+            }
+
+            Optional<ByteCursor> CborDecoder::PopNextBytesVal() noexcept
+            {
+                ByteCursor out = {0};
+                if (aws_cbor_decoder_pop_next_bytes_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<ByteCursor>();
+                }
+                return Optional<ByteCursor>(out);
+            }
+
+            Optional<ByteCursor> CborDecoder::PopNextTextVal() noexcept
+            {
+                ByteCursor out = {0};
+                if (aws_cbor_decoder_pop_next_text_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<ByteCursor>();
+                }
+                return Optional<ByteCursor>(out);
+            }
+
+            Optional<uint64_t> CborDecoder::PopNextArrayStart() noexcept
+            {
+                uint64_t out_size = 0;
+                if (aws_cbor_decoder_pop_next_array_start(m_decoder, &out_size) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<uint64_t>();
+                }
+                return Optional<uint64_t>(out_size);
+            }
+
+            Optional<uint64_t> CborDecoder::PopNextMapStart() noexcept
+            {
+                uint64_t out_size = 0;
+                if (aws_cbor_decoder_pop_next_map_start(m_decoder, &out_size) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<uint64_t>();
+                }
+                return Optional<uint64_t>(out_size);
+            }
+
+            Optional<uint64_t> CborDecoder::PopNextTagVal() noexcept
+            {
+                uint64_t out_tag_val = 0;
+                if (aws_cbor_decoder_pop_next_tag_val(m_decoder, &out_tag_val) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<uint64_t>();
+                }
+                return Optional<uint64_t>(out_tag_val);
+            }
+
+            Optional<BigInteger> CborDecoder::PopNextBigIntegerVal() noexcept
+            {
+                aws_big_integer *out = nullptr;
+                if (aws_cbor_decoder_pop_next_big_integer_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<BigInteger>();
+                }
+                return BigInteger(out);
+            }
+
+            Optional<BigDecimal> CborDecoder::PopNextBigDecimalVal() noexcept
+            {
+                aws_big_decimal *out = nullptr;
+                if (aws_cbor_decoder_pop_next_big_decimal_val(m_decoder, &out) != AWS_OP_SUCCESS)
+                {
+                    m_lastError = aws_last_error();
+                    return Optional<BigDecimal>();
+                }
+                return BigDecimal(out);
+            }
+
+        } // namespace Cbor
+    } // namespace Crt
+} // namespace Aws

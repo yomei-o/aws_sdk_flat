@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.13)
+project(aws_sdk_flat_test C CXX)
+add_subdirectory(${FLAT_DIR} flat)
+add_executable(smoke main.cpp)
+target_link_libraries(smoke PRIVATE aws_sdk_flat)
+if(MSVC)
+  target_compile_options(smoke PRIVATE /utf-8)
+endif()
